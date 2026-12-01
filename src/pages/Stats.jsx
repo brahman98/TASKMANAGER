@@ -1,6 +1,11 @@
-function Stats({ tasks }){
+import { useTasks } from "../context/TaskContext";
+
+function Stats(
+    // { tasks }
+) {
+    const { tasks } = useTasks();
     const completed = tasks
-    .filter(tasks => tasks.completed).length;
+        .filter(tasks => tasks.completed).length;
     const active = tasks.length - completed;
     return (
         <main className="container">

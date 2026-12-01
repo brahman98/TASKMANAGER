@@ -1,6 +1,10 @@
 import { useState } from "react";
+import { useTasks } from "../context/TaskContext";
 
-function TaskItem({ task, deleteTask, toggleTask, updateTask }) {
+function TaskItem({ task
+    // , deleteTask, toggleTask, updateTask 
+}) {
+    const { deleteTask, toggleTask, updateTask } = useTasks();
     const [isEditing, setIsEditing] = useState(false);
     const [newTitle, setNewTitle] = useState(task.title);
 
@@ -24,7 +28,7 @@ function TaskItem({ task, deleteTask, toggleTask, updateTask }) {
                         setIsEditing(false);
                     }}>Отменить</button>
                 </>
-                ) : (
+            ) : (
                 <>
                     <div>
                         <span className={task.completed ? 'completed' : ""}>

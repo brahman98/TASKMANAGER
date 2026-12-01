@@ -1,6 +1,10 @@
 import { useState } from "react";
+import { useTasks } from "../context/TaskContext";
 
-function TaskForm( { addTask } ){
+function TaskForm(
+    // { addTask } 
+) {
+    const { addTask } = useTasks();
     const [title, setTitle] = useState('');
     const [priority, setPriority] = useState('Средний');
     function handleSubmit(e) {
@@ -8,11 +12,12 @@ function TaskForm( { addTask } ){
         if (title.trim() === '') return;
         addTask(title, priority);
         setTitle('');
+        setPriority('Средний')
     }
 
     return (
         <form onSubmit={handleSubmit} className="task-form">
-            <input 
+            <input
                 type="text"
                 placeholder="Какая новая задача?"
                 value={title}
